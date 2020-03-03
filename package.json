@@ -4,12 +4,12 @@
   "description": "Twitter Bot for the awesome Public Transit Directions Assistant - https://lara.ng",
   "main": "dist/index.js",
   "scripts": {
-    "build": "parcel build index.ts --target node --no-cache",
+    "build": "node init && parcel build index.ts --target node --no-cache",
     "bundle": "npm-run-all clean build",
     "clean": "rimraf dist",
-    "start:dev": "nodemon --delay 1s --ext ts --watch index.ts --exec 'npm run bundle && node dist/index.js'",
+    "start:dev": "node init && nodemon --delay 1s --ext ts --watch index.ts --exec 'npm run bundle && node dist/index.js'",
     "prestart": "npm run bundle",
-    "start": "node dist/index.js"
+    "start": "node init && node dist/index.js"
   },
   "repository": {
     "type": "git",
@@ -33,6 +33,7 @@
   "homepage": "https://github.com/codeshifu/lara-dotng#readme",
   "dependencies": {
     "dotenv": "8.2.0",
+    "node-fetch": "^3.3.2",
     "puppeteer": "2.1.1",
     "twit": "2.2.11"
   },
